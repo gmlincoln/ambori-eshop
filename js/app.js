@@ -104,10 +104,9 @@ const formatCurrency = (amount) => `BDT ${amount.toLocaleString("en-US")}`;
 
 const getCart = () => {
     const storedCart = localStorage.getItem("amboriCart");
-
     if (storedCart === null) {
-        localStorage.setItem("amboriCart", JSON.stringify(defaultCart));
-        return [...defaultCart];
+        // Start with an empty cart by default (do not auto-populate demo items)
+        return [];
     }
 
     return JSON.parse(storedCart).map((item) => {
@@ -145,6 +144,13 @@ const extractPriceFromRoot = (root) => {
     const m2 = text.match(/([0-9,]+)\s*BDT/i);
     if (m2) return Number(m2[1].replace(/,/g, ''));
     return 0;
+};
+
+// Normalize phone number for comparison: keep only digits and compare last 10 digits
+const normalizePhone = (s) => {
+    if (!s) return '';
+    const digits = String(s).replace(/\D/g, '');
+    return digits.slice(-10);
 };
 
 const buildProductFromButton = (button) => {
@@ -252,6 +258,19 @@ if (loginForm) {
         }
 
         window.location.href = "profile.html";
+    });
+}
+
+// Quick demo login autofill button
+const useDemoBtn = document.getElementById('use-demo-login');
+if (useDemoBtn) {
+    useDemoBtn.addEventListener('click', () => {
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        if (emailInput) emailInput.value = demoCustomer.email;
+        if (passwordInput) passwordInput.value = demoCustomer.password;
+        // submit the form programmatically
+        if (loginForm) loginForm.requestSubmit ? loginForm.requestSubmit() : loginForm.submit();
     });
 }
 
@@ -387,6 +406,17 @@ if (checkoutForm) {
     const customer = getCustomer();
     const phoneInput = document.getElementById("customer-phone");
     const addressInput = document.getElementById("customer-address");
+    const addressRow = document.getElementById('address-row');
+
+    // Ensure address is hidden/disabled until phone verification
+    if (addressRow) addressRow.classList.add('hidden');
+    if (addressInput) addressInput.disabled = true;
+        const sendOtpButton = document.getElementById('send-otp-button');
+        const otpRow = document.getElementById('otp-row');
+        const otpInput = document.getElementById('otp-input');
+        const verifyOtpButton = document.getElementById('verify-otp-button');
+        const otpStatus = document.getElementById('otp-status');
+        const otpNote = document.getElementById('otp-note');
 
     if (customer?.phone) {
         phoneInput.value = customer.phone;
@@ -396,7 +426,70 @@ if (checkoutForm) {
         addressInput.value = customer.address;
     }
 
-    checkoutForm.addEventListener("submit", (event) => {
+        // Initialize OTP UI state if a phone was already verified this session
+        const sessionPhone = sessionStorage.getItem('amboriPhone');
+        const phoneVerified = sessionStorage.getItem('amboriPhoneVerified') === 'true';
+        if (phoneVerified && sessionPhone && phoneInput.value && sessionPhone === normalizePhone(phoneInput.value)) {
+            if (otpRow) otpRow.classList.remove('hidden');
+            if (otpStatus) { otpStatus.textContent = 'Phone verified'; otpStatus.classList.remove('hidden'); }
+            if (sendOtpButton) sendOtpButton.disabled = true;
+            if (verifyOtpButton) verifyOtpButton.disabled = true;
+            if (otpInput) otpInput.disabled = true;
+            if (addressRow) addressRow.classList.remove('hidden');
+            if (addressInput) addressInput.disabled = false;
+        }
+
+        if (sendOtpButton) {
+            sendOtpButton.addEventListener('click', () => {
+                const phone = phoneInput.value.trim();
+                if (!phone) {
+                    if (otpStatus) { otpStatus.textContent = 'Enter phone first'; otpStatus.classList.remove('hidden'); }
+                    return;
+                }
+                // For now use default OTP 123456 and store in session
+                sessionStorage.setItem('amboriOtp', '123456');
+                // store normalized phone for reliable comparisons (handles +880 vs 0 prefix)
+                sessionStorage.setItem('amboriPhone', normalizePhone(phone));
+                sessionStorage.removeItem('amboriPhoneVerified');
+                // Show status first, then reveal OTP input row
+                if (otpStatus) { otpStatus.textContent = 'OTP sent (use 123456)'; otpStatus.classList.remove('hidden'); }
+                const demoOtpEl = document.getElementById('demo-otp');
+                if (demoOtpEl) demoOtpEl.classList.remove('hidden');
+                // hide address until verification
+                if (addressRow) addressRow.classList.add('hidden');
+                if (addressInput) addressInput.disabled = true;
+                setTimeout(() => {
+                    if (otpRow) otpRow.classList.remove('hidden');
+                }, 200);
+            });
+        }
+
+        if (verifyOtpButton) {
+            verifyOtpButton.addEventListener('click', () => {
+                const entered = otpInput.value.trim();
+                const code = sessionStorage.getItem('amboriOtp');
+                if (entered === code) {
+                    sessionStorage.setItem('amboriPhoneVerified', 'true');
+                    // ensure stored phone is normalized to match the current input
+                    const currentPhone = phoneInput.value.trim();
+                    sessionStorage.setItem('amboriPhone', normalizePhone(currentPhone));
+                    if (otpStatus) { otpStatus.textContent = 'Phone verified'; otpStatus.classList.remove('hidden'); }
+                    if (sendOtpButton) sendOtpButton.disabled = true;
+                    if (verifyOtpButton) verifyOtpButton.disabled = true;
+                    if (otpInput) otpInput.disabled = true;
+                    if (otpNote) otpNote.classList.add('hidden');
+                    const demoOtpEl = document.getElementById('demo-otp');
+                    if (demoOtpEl) demoOtpEl.classList.add('hidden');
+                    // reveal address after verification
+                    if (addressRow) addressRow.classList.remove('hidden');
+                    if (addressInput) { addressInput.disabled = false; addressInput.focus(); }
+                } else {
+                    if (otpStatus) { otpStatus.textContent = 'Invalid OTP'; otpStatus.classList.remove('hidden'); }
+                }
+            });
+        }
+
+        checkoutForm.addEventListener("submit", (event) => {
         event.preventDefault();
 
         const currentCustomer = getCustomer();
@@ -407,6 +500,14 @@ if (checkoutForm) {
             window.location.href = "login.html";
             return;
         }
+
+            // Ensure phone is verified for the provided phone (compare normalized forms)
+            const phoneToVerify = phoneInput.value.trim();
+            const isPhoneVerified = sessionStorage.getItem('amboriPhoneVerified') === 'true' && sessionStorage.getItem('amboriPhone') === normalizePhone(phoneToVerify);
+            if (!isPhoneVerified) {
+                if (otpNote) otpNote.classList.remove('hidden');
+                return;
+            }
 
         const phone = phoneInput.value.trim();
         const address = addressInput.value.trim();
