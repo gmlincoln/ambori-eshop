@@ -1,0 +1,172 @@
+:root {
+  --background: #f7f2ea;
+  --foreground: #1b1612;
+
+  --card: #ffffff;
+  --muted: #efe8df;
+
+  --primary: #f4ab19;
+  --primary-hover: #e39b07;
+
+  --secondary: #f3ece3;
+
+  --border: #ddd3c7;
+
+  --text-muted: #766b60;
+
+  --radius: 18px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+
+  font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Playfair Display", serif;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+input {
+  outline: none;
+}
+
+/* Custom Utility Classes */
+
+.section-bg {
+  background: var(--background);
+}
+
+.card-bg {
+  background: var(--card);
+}
+
+.muted-bg {
+  background: var(--muted);
+}
+
+.primary-btn {
+  background: var(--primary);
+  color: var(--foreground);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.primary-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  color: white;
+  border-radius: 999px;
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.section-title {
+  color: var(--foreground);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.section-subtitle {
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.rounded-xl-custom {
+  border-radius: var(--radius);
+}
+
+.border-custom {
+  border: 1px solid var(--border);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.card-hover {
+  transition: 0.4s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.product-image {
+  overflow: hidden;
+}
+
+.product-image img {
+  transition: 0.5s ease;
+}
+
+.group:hover .product-image img {
+  transform: scale(1.08);
+}
+
+.footer-dark {
+  background: #0f0d0b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

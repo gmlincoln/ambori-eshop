@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>অম্বরী-Ambori</title>
+
+    <link rel="shortcut icon" href="./images/favicon.png" type="image/x-icon">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="section-bg text-[#1b1612]">
+
+    <!-- Header + Navbar + Hero -->
+    <header id="home" class="relative min-h-[85vh] overflow-hidden bg-stone-100">
+
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+
+            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1600&q=85"
+                alt="Traditional Bengali fabric and textile craft" class="h-full w-full object-cover object-center" />
+
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-r from-stone-900/70 via-stone-900/50 to-stone-900/30"></div>
+
+        </div>
+
+
+
+        <!-- Navbar -->
+        <nav class="fixed top-0 z-50 w-full border-b border-stone-200/60 bg-white/95 backdrop-blur-md shadow-sm">
+
+            <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center">
+
+                    <img src="images/logo_2.png" alt="অম্বরী Logo" class="h-14 w-auto object-contain" />
+
+                </a>
+
+
+
+                <!-- Desktop Menu -->
+                <ul class="hidden items-center gap-8 md:flex">
+
+                    <li>
+                        <a href="index.html" class="text-sm font-medium text-stone-600 transition-colors hover:text-stone-900">
+
+                            Home
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="shop.html" class="text-sm font-medium text-stone-600 transition-colors hover:text-stone-900">
+
+                            Shop
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="collections.html"
+                            class="text-sm font-medium text-stone-600 transition-colors hover:text-stone-900">
+
+                            Collections
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html" class="text-sm font-medium text-stone-600 transition-colors hover:text-stone-900">
+
+                            About
+
+                        </a>
+                    </li>
+
+                </ul>
+
+
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-3 sm:gap-4">
+
+                    <!-- Cart -->
+                    <a href="cart.html" class="relative text-stone-700 hover:text-stone-900 transition" aria-label="Open cart">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1 5h12" />
+
+                        </svg>
+
+                        <span data-cart-count
+                            class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-stone-900 text-[10px] font-bold text-white">
+                            3
+                        </span>
+
+                    </a>
+
+                    <!-- Auth Actions -->
+                    <div class="hidden items-center gap-2 md:flex">
+
+                        <a href="login.html"
+                            class="rounded-full px-4 py-2 text-sm font-semibold text-stone-700 transition hover:bg-stone-100 hover:text-stone-900">
+                            Login
+                        </a>
+
+                        <a href="signup.html"
+                            class="rounded-full bg-stone-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-stone-800">
+                            Sign Up
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- Mobile Menu -->
+                    <button id="mobile-menu-toggle" class="md:hidden text-stone-800" type="button"
+                        aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Mobile Dropdown -->
+            <div id="mobile-menu" class="hidden border-t border-stone-200 bg-white px-4 py-4 shadow-md md:hidden">
+
+                <div class="mx-auto flex max-w-7xl flex-col gap-3">
+
+                    <a href="index.html" class="mobile-menu-link rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100">
+                        Home
+                    </a>
+
+                    <a href="shop.html" class="mobile-menu-link rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100">
+                        Shop
+                    </a>
+
+                    <a href="collections.html" class="mobile-menu-link rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100">
+                        Collections
+                    </a>
+
+                    <a href="about.html" class="mobile-menu-link rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100">
+                        About
+                    </a>
+
+                    <div class="mt-2 grid grid-cols-2 gap-3">
+
+                        <a href="login.html"
+                            class="rounded-lg border border-stone-200 px-3 py-2 text-center text-sm font-semibold text-stone-700">
+                            Login
+                        </a>
+
+                        <a href="signup.html"
+                            class="rounded-lg bg-stone-900 px-3 py-2 text-center text-sm font-semibold text-white">
+                            Sign Up
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+
+
+        <!-- Hero Content -->
+        <div class="relative mx-auto flex min-h-[85vh] max-w-7xl items-center p-4 sm:p-6 lg:p-8 ">
+
+            <div class="max-w-2xl">
+
+                <!-- Badge -->
+                <span
+                    class="inline-block rounded-full bg-white/20 px-4 py-1.5 text-xs font-medium tracking-wider text-white/90 backdrop-blur-sm">
+
+                    Bangladesh's New Heritage Label
+
+                </span>
+
+
+
+                <!-- Heading -->
+                <h1
+                    class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white hero-title">
+
+                    Where Bengali
+                    <br>
+
+                    <span class="text-amber-300">
+                        Heritage
+                    </span>
+
+                    Meets
+                    <br>
+
+                    Modern Style
+
+                </h1>
+
+
+
+                <!-- Description -->
+                <p class="mt-6 max-w-lg text-base sm:text-lg leading-relaxed text-stone-200">
+
+                    Contemporary Bangladeshi fashion that blends modern
+                    silhouettes with the rich textile heritage of Bengal.
+                    Discover pieces that tell a story — crafted with care,
+                    priced with respect.
+
+                </p>
+
+
+
+                <!-- Buttons -->
+                <div class="mt-8 flex flex-wrap gap-4">
+
+                    <!-- Shop Button -->
+                    <a href="shop.html"
+                        class="flex items-center rounded-full bg-amber-500 px-8 py-3 font-semibold text-stone-900 transition-all hover:bg-amber-400">
+
+                        Shop Now
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+
+                        </svg>
+
+                    </a>
+
+
+
+                    <!-- Explore Button -->
+                    <a href="collections.html"
+                        class="rounded-full border border-white/30 bg-white/10 px-8 py-3 text-white backdrop-blur-sm transition hover:bg-white/20 hover:text-white">
+
+                        Explore Collections
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- Stats -->
+                <div class="mt-12 flex items-center gap-8 text-white/80">
+
+                    <!-- Item -->
+                    <div>
+
+                        <span class="block text-2xl font-bold text-white">
+                            500+
+                        </span>
+
+                        <span class="text-xs tracking-wider">
+                            Handcrafted Styles
+                        </span>
+
+                    </div>
+
+
+                    <!-- Divider -->
+                    <div class="h-10 w-px bg-white/20"></div>
+
+
+                    <!-- Item -->
+                    <div>
+
+                        <span class="block text-2xl font-bold text-white">
+                            50K+
+                        </span>
+
+                        <span class="text-xs tracking-wider">
+                            Happy Customers
+                        </span>
+
+                    </div>
+
+
+                    <!-- Divider -->
+                    <div class="h-10 w-px bg-white/20"></div>
+
+
+                    <!-- Item -->
+                    <div>
+
+                        <span class="block text-2xl font-bold text-white">
+                            100%
+                        </span>
+
+                        <span class="text-xs tracking-wider">
+                            Bangladeshi Made
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+        <!-- Collections Section -->
+        <section id="collections" class="bg-white py-20 sm:py-28">
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Heading -->
+                <div class="flex flex-col items-center text-center">
+
+                    <span class="text-xs font-semibold tracking-[0.2em] uppercase text-amber-600">
+                        Our Collections
+                    </span>
+
+                    <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 hero-title">
+                        Discover Your Style
+                    </h2>
+
+                    <p class="mt-3 max-w-lg text-stone-500 leading-7">
+                        Four distinct collections, each inspired by a different
+                        thread of Bangladesh's rich textile heritage.
+                    </p>
+
+                </div>
+
+
+
+                <!-- Collections Grid -->
+                <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+
+                    <!-- Collection Card 1 -->
+                    <a href="shop.html" class="group relative overflow-hidden rounded-2xl bg-stone-100">
+
+                        <!-- Image -->
+                        <div class="aspect-[3/4] overflow-hidden">
+
+                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1200&auto=format&fit=crop"
+                                alt="Nokshi"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+
+                            <!-- Overlay -->
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-amber-900/90 via-amber-700/20 to-transparent">
+                            </div>
+
+                        </div>
+
+
+                        <!-- Content -->
+                        <div class="absolute bottom-0 left-0 right-0 p-5">
+
+                            <div class="flex items-center justify-between">
+
+                                <div>
+
+                                    <h3 class="text-lg font-bold text-white">
+                                        Nokshi
+                                    </h3>
+
+                                    <p class="mt-1 text-xs text-white/70 line-clamp-1">
+                                        Traditional nakshi embroidery reimagined.
+                                    </p>
+
+                                </div>
+
+                                <!-- Arrow -->
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    class="h-5 w-5 text-white/70 transition-transform group-hover:translate-x-1"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7" />
+
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- Collection Card 2 -->
+                    <a href="shop.html" class="group relative overflow-hidden rounded-2xl bg-stone-100">
+
+                        <div class="aspect-[3/4] overflow-hidden">
+
+                            <img src="https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?q=80&w=1200&auto=format&fit=crop"
+                                alt="Shomoy"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-emerald-900/90 via-emerald-700/20 to-transparent">
+                            </div>
+
+                        </div>
+
+                        <div class="absolute bottom-0 left-0 right-0 p-5">
+
+                            <div class="flex items-center justify-between">
+
+                                <div>
+
+                                    <h3 class="text-lg font-bold text-white">
+                                        Shomoy
+                                    </h3>
+
+                                    <p class="mt-1 text-xs text-white/70 line-clamp-1">
+                                        Contemporary essentials for everyday elegance.
+                                    </p>
+
+                                </div>
+
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    class="h-5 w-5 text-white/70 transition-transform group-hover:translate-x-1"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7" />
+
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- Collection Card 3 -->
+                    <a href="shop.html" class="group relative overflow-hidden rounded-2xl bg-stone-100">
+
+                        <div class="aspect-[3/4] overflow-hidden">
+
+                            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop"
+                                alt="Utshob"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-rose-900/90 via-rose-700/20 to-transparent">
+                            </div>
+
+                        </div>
+
+                        <div class="absolute bottom-0 left-0 right-0 p-5">
+
+                            <div class="flex items-center justify-between">
+
+                                <div>
+
+                                    <h3 class="text-lg font-bold text-white">
+                                        Utshob
+                                    </h3>
+
+                                    <p class="mt-1 text-xs text-white/70 line-clamp-1">
+                                        Festival-ready pieces inspired by celebration.
+                                    </p>
+
+                                </div>
+
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    class="h-5 w-5 text-white/70 transition-transform group-hover:translate-x-1"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7" />
+
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- Collection Card 4 -->
+                    <a href="shop.html" class="group relative overflow-hidden rounded-2xl bg-stone-100">
+
+                        <div class="aspect-[3/4] overflow-hidden">
+
+                            <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?q=80&w=1200&auto=format&fit=crop"
+                                alt="Shada Kalo"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent">
+                            </div>
+
+                        </div>
+
+                        <div class="absolute bottom-0 left-0 right-0 p-5">
+
+                            <div class="flex items-center justify-between">
+
+                                <div>
+
+                                    <h3 class="text-lg font-bold text-white">
+                                        Shada Kalo
+                                    </h3>
+
+                                    <p class="mt-1 text-xs text-white/70 line-clamp-1">
+                                        Minimal monochrome styles with timeless beauty.
+                                    </p>
+
+                                </div>
+
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    class="h-5 w-5 text-white/70 transition-transform group-hover:translate-x-1"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7" />
+
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Trending Now Section -->
+        <section id="shop" class="bg-stone-50 py-20 sm:py-28">
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Heading -->
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between">
+
+                    <div>
+
+                        <span class="text-xs font-semibold tracking-[0.2em] uppercase text-amber-600">
+                            Featured
+                        </span>
+
+                        <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 hero-title">
+                            Trending Now
+                        </h2>
+
+                    </div>
+
+                    <!-- View All -->
+                    <a href="shop.html" class="mt-4 sm:mt-0 text-stone-600 hover:text-stone-900 transition">
+
+                        View All Products →
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- Product Grid -->
+                <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
+
+
+                    <!-- Product Card 1 -->
+                    <div
+                        class="group relative flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-shadow hover:shadow-md">
+
+                        <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+
+                            <img src="https://images.unsplash.com/photo-1769063382610-6be8acb7552f?q=80&w=687&auto=format&fit=crop"
+                                alt="Ambori Classic Kurti"
+                                class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+
+                            <span
+                                class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-stone-800 shadow-sm backdrop-blur-sm">
+                                Bestseller
+                            </span>
+
+                            <div class="absolute right-3 top-3 opacity-0 transition-opacity group-hover:opacity-100">
+
+                                <button aria-label="Add to wishlist"
+                                    class="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-stone-800 backdrop-blur-sm hover:bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" />
+                                    </svg>
+                                </button>
+
+                            </div>
+
+                            <div
+                                class="absolute inset-x-3 bottom-3 opacity-0 transition-opacity group-hover:opacity-100">
+
+                                <button
+                                    class="flex w-full items-center justify-center gap-2 rounded-full bg-white/90 px-4 py-3 text-sm font-medium text-stone-800 shadow-sm backdrop-blur-sm hover:bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1 5h12" />
+                                    </svg>
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="flex flex-1 flex-col justify-between p-4">
+
+                            <div>
+
+                                <span class="text-xs font-medium uppercase tracking-wide text-amber-600">
+                                    Women
+                                </span>
+
+                                <h3 class="mt-1 text-sm font-semibold text-stone-800">
+                                    Ambori Classic Kurta
+                                </h3>
+
+                            </div>
+
+                            <div class="mt-3 flex items-center gap-2">
+
+                                <span class="text-base font-bold text-stone-900">
+                                    BDT 1,890
+                                </span>
+
+                                <span class="text-sm text-stone-400 line-through">
+                                    BDT 2,490
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Product Card 2 -->
+                    <div
+                        class="group relative flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-shadow hover:shadow-md">
+
+                        <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+
+                            <img src="https://images.unsplash.com/photo-1683105653852-25028a53a3e4?q=80&w=765&auto=format&fit=crop"
+                                alt="Nokshi Panjabi"
+                                class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+
+                            <span
+                                class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-stone-800 shadow-sm backdrop-blur-sm">
+                                New
+                            </span>
+
+                            <div class="absolute right-3 top-3 opacity-0 transition-opacity group-hover:opacity-100">
+
+                                <button aria-label="Add to wishlist"
+                                    class="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-stone-800 backdrop-blur-sm hover:bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" />
+                                    </svg>
+                                </button>
+
+                            </div>
+
+                            <div
+                                class="absolute inset-x-3 bottom-3 opacity-0 transition-opacity group-hover:opacity-100">
+
+                                <button
+                                    class="flex w-full items-center justify-center gap-2 rounded-full bg-white/90 px-4 py-3 text-sm font-medium text-stone-800 shadow-sm backdrop-blur-sm hover:bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1 5h12" />
+                                    </svg>
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="flex flex-1 flex-col justify-between p-4">
+
+                            <div>
+
+                                <span class="text-xs font-medium uppercase tracking-wide text-amber-600">
+                                    Men
+                                </span>
+
+                                <h3 class="mt-1 text-sm font-semibold text-stone-800">
+                                    Nokshi Panjabi
+                                </h3>
+
+                            </div>
+
+                            <div class="mt-3 flex items-center gap-2">
+
+                                <span class="text-base font-bold text-stone-900">
+                                    BDT 2,590
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Product Card 3 -->
+                    <div
+                        class="group relative flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-shadow hover:shadow-md">
+
+                        <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+
+                            <img src="https://images.unsplash.com/photo-1731577506564-464f7b301f7e?q=80&w=687&auto=format&fit=crop"
+                                alt="Shomoy Kurti"
+                                class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+
+                            <span
+                                class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-stone-800 shadow-sm backdrop-blur-sm">
+                                Trending
+                            </span>
+
+                            <div class="absolute right-3 top-3 opacity-0 transition-opacity group-hover:opacity-100">
+
+                                <button aria-label="Add to wishlist"
+                                    class="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-stone-800 backdrop-blur-sm hover:bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" />
+                                    </svg>
+                                </button>
+
+                            </div>
+
+                            <div
+                                class="absolute inset-x-3 bottom-3 opacity-0 transition-opacity group-hover:opacity-100">
+
+                                <button
+                                    class="flex w-full items-center justify-center gap-2 rounded-full bg-white/90 px-4 py-3 text-sm font-medium text-stone-800 shadow-sm backdrop-blur-sm hover:bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1 5h12" />
+                                    </svg>
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="flex flex-1 flex-col justify-between p-4">
+
+                            <div>
+
+                                <span class="text-xs font-medium uppercase tracking-wide text-amber-600">
+                                    Women
+                                </span>
+
+                                <h3 class="mt-1 text-sm font-semibold text-stone-800">
+                                    Shomoy Kurti
+                                </h3>
+
+                            </div>
+
+                            <div class="mt-3 flex items-center gap-2">
+
+                                <span class="text-base font-bold text-stone-900">
+                                    BDT 1,490
+                                </span>
+
+                                <span class="text-sm text-stone-400 line-through">
+                                    BDT 1,890
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Product Card 4 -->
+                    <div
+                        class="group relative flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-shadow hover:shadow-md">
+
+                        <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+
+                            <img src="https://images.unsplash.com/photo-1771507056872-bcb9eeba5946?w=600&auto=format&fit=crop"
+                                alt="Fusion Dress"
+                                class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+
+                            <span
+                                class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-stone-800 shadow-sm backdrop-blur-sm">
+                                Popular
+                            </span>
+
+                            <div class="absolute right-3 top-3 opacity-0 transition-opacity group-hover:opacity-100">
+
+                                <button aria-label="Add to wishlist"
+                                    class="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-stone-800 backdrop-blur-sm hover:bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" />
+                                    </svg>
+                                </button>
+
+                            </div>
+
+                            <div
+                                class="absolute inset-x-3 bottom-3 opacity-0 transition-opacity group-hover:opacity-100">
+
+                                <button
+                                    class="flex w-full items-center justify-center gap-2 rounded-full bg-white/90 px-4 py-3 text-sm font-medium text-stone-800 shadow-sm backdrop-blur-sm hover:bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1 5h12" />
+                                    </svg>
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="p-4">
+
+                            <span class="text-xs font-medium uppercase tracking-wide text-amber-600">
+                                Women
+                            </span>
+
+                            <h3 class="mt-1 text-sm font-semibold text-stone-800">
+                                Fusion Dress
+                            </h3>
+
+                            <div class="mt-3 flex items-center gap-2">
+
+                                <span class="text-base font-bold text-stone-900">
+                                    BDT 2,190
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Product Card 5 -->
+                    <div
+                        class="group relative flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-shadow hover:shadow-md">
+
+                        <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+
+                            <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop"
+                                alt="Ambori Linen Shirt"
+                                class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+
+                            <span
+                                class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-stone-800 shadow-sm backdrop-blur-sm">
+                                Handcrafted
+                            </span>
+
+                            <div class="absolute right-3 top-3 opacity-0 transition-opacity group-hover:opacity-100">
+
+                                <button aria-label="Add to wishlist"
+                                    class="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-stone-800 backdrop-blur-sm hover:bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" />
+                                    </svg>
+                                </button>
+
+                            </div>
+
+                            <div
+                                class="absolute inset-x-3 bottom-3 opacity-0 transition-opacity group-hover:opacity-100">
+
+                                <button
+                                    class="flex w-full items-center justify-center gap-2 rounded-full bg-white/90 px-4 py-3 text-sm font-medium text-stone-800 shadow-sm backdrop-blur-sm hover:bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1 5h12" />
+                                    </svg>
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="p-4">
+
+                            <span class="text-xs font-medium uppercase tracking-wide text-amber-600">
+                                Men
+                            </span>
+
+                            <h3 class="mt-1 text-sm font-semibold text-stone-800">
+                                Ambori Linen Shirt
+                            </h3>
+
+                            <div class="mt-3 flex items-center gap-2">
+
+                                <span class="text-base font-bold text-stone-900">
+                                    BDT 1,790
+                                </span>
+
+                                <span class="text-sm text-stone-400 line-through">
+                                    BDT 2,290
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Product Card 6 -->
+                    <div
+                        class="group relative flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-shadow hover:shadow-md">
+
+                        <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+
+                            <img src="https://plus.unsplash.com/premium_photo-1725456680345-8b30ad5eb36f?q=80&w=1170&auto=format&fit=crop"
+                                alt="Muslin Scarf"
+                                class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+
+                            <span
+                                class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-stone-800 shadow-sm backdrop-blur-sm">
+                                Accessories
+                            </span>
+
+                            <div class="absolute right-3 top-3 opacity-0 transition-opacity group-hover:opacity-100">
+
+                                <button aria-label="Add to wishlist"
+                                    class="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-stone-800 backdrop-blur-sm hover:bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" />
+                                    </svg>
+                                </button>
+
+                            </div>
+
+                            <div
+                                class="absolute inset-x-3 bottom-3 opacity-0 transition-opacity group-hover:opacity-100">
+
+                                <button
+                                    class="flex w-full items-center justify-center gap-2 rounded-full bg-white/90 px-4 py-3 text-sm font-medium text-stone-800 shadow-sm backdrop-blur-sm hover:bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1 5h12" />
+                                    </svg>
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="p-4">
+
+                            <span class="text-xs font-medium uppercase tracking-wide text-amber-600">
+                                Accessories
+                            </span>
+
+                            <h3 class="mt-1 text-sm font-semibold text-stone-800">
+                                Ambori Muslin Scarf
+                            </h3>
+
+                            <div class="mt-3 flex items-center gap-2">
+
+                                <span class="text-base font-bold text-stone-900">
+                                    BDT 990
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Why Ambori Section -->
+        <!-- Values Section -->
+        <section id="about" class="bg-white py-20 sm:py-28">
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Heading -->
+                <div class="flex flex-col items-center text-center">
+
+                    <span class="text-xs font-semibold tracking-[0.2em] uppercase text-amber-600">
+                        Why Ambori
+                    </span>
+
+                    <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 hero-title">
+                        Crafted for You
+                    </h2>
+
+                </div>
+
+
+                <!-- Cards -->
+                <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+
+                    <!-- Card 1 -->
+                    <div
+                        class="group rounded-xl border border-stone-100 bg-stone-50 p-6 transition-shadow hover:shadow-md">
+
+                        <!-- Icon -->
+                        <div
+                            class="flex h-12 w-12 items-center justify-center rounded-lg bg-amber-100 text-amber-700 transition-colors group-hover:bg-amber-200">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm0-6v2m0 16v2m8-10h2M2 12H4m13.657-6.343l1.414 1.414M4.929 19.071l1.414-1.414m0-11.314L4.929 4.929m14.142 14.142l-1.414-1.414" />
+
+                            </svg>
+
+                        </div>
+
+                        <h3 class="mt-5 text-base font-semibold text-stone-900">
+                            Affordable Luxury
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-relaxed text-stone-500">
+                            Premium quality fabrics and craftsmanship at prices that respect your budget.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Card 2 -->
+                    <div
+                        class="group rounded-xl border border-stone-100 bg-stone-50 p-6 transition-shadow hover:shadow-md">
+
+                        <div
+                            class="flex h-12 w-12 items-center justify-center rounded-lg bg-amber-100 text-amber-700 transition-colors group-hover:bg-amber-200">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 11c0 .828-.672 1.5-1.5 1.5S9 11.828 9 11s.672-1.5 1.5-1.5S12 10.172 12 11zm0 0V9m0 2v2m0 6c4.418 0 8-1.79 8-4V7l-8-4-8 4v8c0 2.21 3.582 4 8 4z" />
+
+                            </svg>
+
+                        </div>
+
+                        <h3 class="mt-5 text-base font-semibold text-stone-900">
+                            Authentic Craft
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-relaxed text-stone-500">
+                            Every piece carries the spirit of Bengali textile traditions, made by local artisans.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Card 3 -->
+                    <div
+                        class="group rounded-xl border border-stone-100 bg-stone-50 p-6 transition-shadow hover:shadow-md">
+
+                        <div
+                            class="flex h-12 w-12 items-center justify-center rounded-lg bg-amber-100 text-amber-700 transition-colors group-hover:bg-amber-200">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 17V5m0 12l-2-2m2 2l2-2m6 2V9m0 8l-2-2m2 2l2-2" />
+
+                            </svg>
+
+                        </div>
+
+                        <h3 class="mt-5 text-base font-semibold text-stone-900">
+                            Free Delivery
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-relaxed text-stone-500">
+                            Free shipping across Bangladesh on orders over BDT 1,500.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Card 4 -->
+                    <div
+                        class="group rounded-xl border border-stone-100 bg-stone-50 p-6 transition-shadow hover:shadow-md">
+
+                        <div
+                            class="flex h-12 w-12 items-center justify-center rounded-lg bg-amber-100 text-amber-700 transition-colors group-hover:bg-amber-200">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 4v5h.582M20 20v-5h-.581M5.8 9A7 7 0 0119 8m-.8 7A7 7 0 015 16m0 0H4m16 0h-1" />
+
+                            </svg>
+
+                        </div>
+
+                        <h3 class="mt-5 text-base font-semibold text-stone-900">
+                            Easy Returns
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-relaxed text-stone-500">
+                            7-day exchange policy. If it does not fit, we will make it right.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Newsletter Section -->
+        <section id="newsletter" class="bg-stone-100 py-20">
+
+            <div class="max-w-3xl mx-auto px-4 text-center sm:px-6 lg:px-8">
+
+                <!-- Icon -->
+                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-100">
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-amber-700" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8m-18 8h18a2 2 0 002-2V8a2 2 0 00-2-2H3a2 2 0 00-2 2v6a2 2 0 002 2z" />
+
+                    </svg>
+
+                </div>
+
+
+                <!-- Heading -->
+                <h2 class="mt-6 text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 hero-title">
+                    Join the Ambori Community
+                </h2>
+
+
+                <!-- Description -->
+                <p class="mt-3 text-stone-500 leading-7">
+                    Be the first to know about new collections,
+                    exclusive discounts, and behind-the-scenes
+                    stories from our artisans.
+                </p>
+
+
+                <!-- Form -->
+                <form class="mx-auto mt-8 flex max-w-md flex-col sm:flex-row gap-3">
+
+                    <!-- Input -->
+                    <input type="email" placeholder="Enter your email" required
+                        class="h-12 flex-1 rounded-full border border-stone-300 bg-white px-5 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+
+
+                    <!-- Button -->
+                    <button type="submit"
+                        class="h-12 rounded-full bg-stone-900 px-6 text-white font-medium hover:bg-stone-800 transition">
+
+                        Subscribe
+
+                    </button>
+
+                </form>
+
+
+                <!-- Small Text -->
+                <p class="mt-4 text-xs text-stone-400">
+                    No spam, ever. Unsubscribe anytime.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-stone-200 bg-stone-950 text-stone-400">
+
+            <div class="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+
+                <!-- Grid -->
+                <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+                    <!-- Brand -->
+                    <div class="lg:col-span-1">
+
+                        <h2 class="text-3xl font-bold text-white">
+                            Ambori
+                        </h2>
+
+                        <p class="mt-4 text-sm leading-relaxed text-stone-500">
+                            Contemporary Bangladeshi fashion that blends modern
+                            silhouettes with the rich textile heritage of Bengal.
+                        </p>
+
+                        <p class="mt-5 text-xs italic text-stone-600 leading-6">
+                            তোমার গল্প, তোমার রং
+                        </p>
+
+                        <div class="mt-6 flex items-center gap-3">
+
+                            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Ambori on Facebook"
+                                class="flex h-10 w-10 items-center justify-center rounded-full border border-stone-800 text-stone-400 transition hover:border-amber-500 hover:text-amber-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24"
+                                    fill="currentColor">
+                                    <path
+                                        d="M14 8.5h2.5V5H14c-3 0-5 1.8-5 5v2H6v3.5h3V22h4v-6.5h3.1l.6-3.5H13v-1.7c0-1.1.4-1.8 1-1.8z" />
+                                </svg>
+                            </a>
+
+                            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Ambori on Instagram"
+                                class="flex h-10 w-10 items-center justify-center rounded-full border border-stone-800 text-stone-400 transition hover:border-amber-500 hover:text-amber-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <rect width="16" height="16" x="4" y="4" rx="4" stroke-width="2" />
+                                    <circle cx="12" cy="12" r="3" stroke-width="2" />
+                                    <path stroke-linecap="round" stroke-width="2" d="M17.5 6.5h.01" />
+                                </svg>
+                            </a>
+
+                            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="Ambori on TikTok"
+                                class="flex h-10 w-10 items-center justify-center rounded-full border border-stone-800 text-stone-400 transition hover:border-amber-500 hover:text-amber-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24"
+                                    fill="currentColor">
+                                    <path
+                                        d="M14.5 3c.4 2.6 1.9 4.2 4.5 4.4v3.2a8 8 0 01-4.4-1.3v5.8c0 3.6-2.5 5.9-5.8 5.9A5.5 5.5 0 013 15.5C3 12.4 5.4 10 8.6 10c.4 0 .8 0 1.2.1v3.4a3 3 0 00-1.1-.2c-1.3 0-2.2.9-2.2 2.1 0 1.3.9 2.2 2.2 2.2 1.4 0 2.3-.8 2.3-2.6V3h3.5z" />
+                                </svg>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Shop -->
+                    <div>
+
+                        <h4 class="mb-5 text-xs font-semibold tracking-[0.15em] uppercase text-stone-300">
+                            Shop
+                        </h4>
+
+                        <ul class="space-y-3">
+
+                            <li>
+                                <a href="shop.html" class="text-sm text-stone-500 transition-colors hover:text-white">
+                                    All Products
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="shop.html" class="text-sm text-stone-500 transition-colors hover:text-white">
+                                    Men
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="shop.html" class="text-sm text-stone-500 transition-colors hover:text-white">
+                                    Women
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="shop.html" class="text-sm text-stone-500 transition-colors hover:text-white">
+                                    Accessories
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="shop.html" class="text-sm text-stone-500 transition-colors hover:text-white">
+                                    Sale
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+
+                    <!-- Company -->
+                    <div>
+
+                        <h4 class="mb-5 text-xs font-semibold tracking-[0.15em] uppercase text-stone-300">
+                            Company
+                        </h4>
+
+                        <ul class="space-y-3">
+
+                            <li>
+                                <a href="about.html" class="text-sm text-stone-500 transition-colors hover:text-white">
+                                    About Us
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="about.html" class="text-sm text-stone-500 transition-colors hover:text-white">
+                                    Our Story
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="about.html" class="text-sm text-stone-500 transition-colors hover:text-white">
+                                    Craftsmanship
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="signup.html" class="text-sm text-stone-500 transition-colors hover:text-white">
+                                    Careers
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="about.html" class="text-sm text-stone-500 transition-colors hover:text-white">
+                                    Press
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+
+                    <!-- Support -->
+                    <div>
+
+                        <h4 class="mb-5 text-xs font-semibold tracking-[0.15em] uppercase text-stone-300">
+                            Support
+                        </h4>
+
+                        <ul class="space-y-3">
+
+                            <li>
+                                <a href="about.html" class="text-sm text-stone-500 transition-colors hover:text-white">
+                                    Contact Us
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="shop.html" class="text-sm text-stone-500 transition-colors hover:text-white">
+                                    Size Guide
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="cart.html" class="text-sm text-stone-500 transition-colors hover:text-white">
+                                    Shipping Info
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="cart.html" class="text-sm text-stone-500 transition-colors hover:text-white">
+                                    Returns
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="about.html" class="text-sm text-stone-500 transition-colors hover:text-white">
+                                    FAQ
+                                </a>
+                            </li>
+
+                        </ul>
+
+                        <!-- Contact -->
+                        <div class="mt-6">
+
+                            <p class="text-xs leading-6 text-stone-600">
+                                Dhaka, Bangladesh
+                                <br>
+                                hello@ambori.com.bd
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Bottom -->
+                <div class="mt-12 border-t border-stone-800 pt-8 text-center text-xs text-stone-600">
+
+                    © 2026 অম্বরী-Ambori. All rights reserved.
+                    Proudly Bangladeshi.
+
+                </div>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+        <script src="js/app.js"></script>
+
+</body>
+
+</html>

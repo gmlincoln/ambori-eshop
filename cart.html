@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart - Ambori</title>
+    <link rel="shortcut icon" href="./images/favicon.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="section-bg text-[#1b1612]">
+    <nav class="fixed top-0 z-50 w-full border-b border-stone-200/60 bg-white/95 backdrop-blur-md shadow-sm">
+        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <a href="index.html" class="flex items-center"><img src="images/logo_2.png" alt="Ambori Logo" class="h-14 w-auto object-contain" /></a>
+            <ul class="hidden items-center gap-8 md:flex">
+                <li><a href="index.html" class="text-sm font-medium text-stone-600 hover:text-stone-900">Home</a></li>
+                <li><a href="shop.html" class="text-sm font-medium text-stone-600 hover:text-stone-900">Shop</a></li>
+                <li><a href="collections.html" class="text-sm font-medium text-stone-600 hover:text-stone-900">Collections</a></li>
+                <li><a href="about.html" class="text-sm font-medium text-stone-600 hover:text-stone-900">About</a></li>
+            </ul>
+            <div class="flex items-center gap-3 sm:gap-4">
+                <a href="cart.html" class="relative text-stone-900" aria-label="Open cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1 5h12" /></svg>
+                    <span data-cart-count class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-stone-900 text-[10px] font-bold text-white">3</span>
+                </a>
+                <div class="hidden items-center gap-2 md:flex"><a href="login.html" class="rounded-full px-4 py-2 text-sm font-semibold text-stone-700 hover:bg-stone-100">Login</a><a href="signup.html" class="rounded-full bg-stone-900 px-4 py-2 text-sm font-semibold text-white hover:bg-stone-800">Sign Up</a></div>
+                <button id="mobile-menu-toggle" class="md:hidden text-stone-800" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg></button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden border-t border-stone-200 bg-white px-4 py-4 shadow-md md:hidden">
+            <div class="mx-auto flex max-w-7xl flex-col gap-3"><a href="index.html" class="mobile-menu-link rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100">Home</a><a href="shop.html" class="mobile-menu-link rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100">Shop</a><a href="collections.html" class="mobile-menu-link rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100">Collections</a><a href="about.html" class="mobile-menu-link rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100">About</a><div class="mt-2 grid grid-cols-2 gap-3"><a href="login.html" class="rounded-lg border border-stone-200 px-3 py-2 text-center text-sm font-semibold text-stone-700">Login</a><a href="signup.html" class="rounded-lg bg-stone-900 px-3 py-2 text-center text-sm font-semibold text-white">Sign Up</a></div></div>
+        </div>
+    </nav>
+
+    <main class="pt-16">
+        <section class="bg-stone-100 py-16 sm:py-20">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-600">Your Cart</span>
+                <h1 class="hero-title mt-3 text-4xl font-bold tracking-tight text-stone-900 sm:text-5xl">Review your order</h1>
+            </div>
+        </section>
+
+        <section class="bg-white py-16">
+            <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_380px] lg:px-8">
+                <div id="cart-items" class="space-y-4">
+                    <article data-cart-item data-name="Ambori Classic Kurta" data-price="1890" class="flex gap-4 rounded-xl border border-stone-100 bg-white p-4 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1769063382610-6be8acb7552f?q=80&w=400&auto=format&fit=crop" alt="Ambori Classic Kurta" class="h-28 w-24 rounded-lg object-cover">
+                        <div class="flex flex-1 flex-col justify-between">
+                            <div><h2 class="font-semibold text-stone-900">Ambori Classic Kurta</h2><p class="mt-1 text-sm text-stone-500">Size M / Sand</p></div>
+                            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                <div class="flex w-fit items-center rounded-full border border-stone-200 bg-stone-50">
+                                    <button type="button" data-cart-decrease class="h-9 w-9 text-lg font-semibold text-stone-700">-</button>
+                                    <span data-cart-quantity class="min-w-8 text-center text-sm font-semibold text-stone-900">1</span>
+                                    <button type="button" data-cart-increase class="h-9 w-9 text-lg font-semibold text-stone-700">+</button>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span data-cart-line-total class="font-bold">BDT 1,890</span>
+                                    <button type="button" data-cart-remove class="text-sm font-semibold text-red-600 hover:text-red-700">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article data-cart-item data-name="Nokshi Panjabi" data-price="2590" class="flex gap-4 rounded-xl border border-stone-100 bg-white p-4 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1683105653852-25028a53a3e4?q=80&w=400&auto=format&fit=crop" alt="Nokshi Panjabi" class="h-28 w-24 rounded-lg object-cover">
+                        <div class="flex flex-1 flex-col justify-between">
+                            <div><h2 class="font-semibold text-stone-900">Nokshi Panjabi</h2><p class="mt-1 text-sm text-stone-500">Size L / Ivory</p></div>
+                            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                <div class="flex w-fit items-center rounded-full border border-stone-200 bg-stone-50">
+                                    <button type="button" data-cart-decrease class="h-9 w-9 text-lg font-semibold text-stone-700">-</button>
+                                    <span data-cart-quantity class="min-w-8 text-center text-sm font-semibold text-stone-900">1</span>
+                                    <button type="button" data-cart-increase class="h-9 w-9 text-lg font-semibold text-stone-700">+</button>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span data-cart-line-total class="font-bold">BDT 2,590</span>
+                                    <button type="button" data-cart-remove class="text-sm font-semibold text-red-600 hover:text-red-700">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article data-cart-item data-name="Ambori Muslin Scarf" data-price="990" class="flex gap-4 rounded-xl border border-stone-100 bg-white p-4 shadow-sm">
+                        <img src="https://plus.unsplash.com/premium_photo-1725456680345-8b30ad5eb36f?q=80&w=400&auto=format&fit=crop" alt="Ambori Muslin Scarf" class="h-28 w-24 rounded-lg object-cover">
+                        <div class="flex flex-1 flex-col justify-between">
+                            <div><h2 class="font-semibold text-stone-900">Ambori Muslin Scarf</h2><p class="mt-1 text-sm text-stone-500">One size / Cream</p></div>
+                            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                <div class="flex w-fit items-center rounded-full border border-stone-200 bg-stone-50">
+                                    <button type="button" data-cart-decrease class="h-9 w-9 text-lg font-semibold text-stone-700">-</button>
+                                    <span data-cart-quantity class="min-w-8 text-center text-sm font-semibold text-stone-900">1</span>
+                                    <button type="button" data-cart-increase class="h-9 w-9 text-lg font-semibold text-stone-700">+</button>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span data-cart-line-total class="font-bold">BDT 990</span>
+                                    <button type="button" data-cart-remove class="text-sm font-semibold text-red-600 hover:text-red-700">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <div id="empty-cart-message" class="hidden rounded-2xl border border-dashed border-stone-300 bg-stone-50 p-8 text-center">
+                        <p class="font-semibold text-stone-900">Your cart is empty</p>
+                        <p class="mt-2 text-sm text-stone-500">Add something you love from the shop.</p>
+                        <a href="shop.html" class="mt-5 inline-flex rounded-full bg-stone-900 px-5 py-2 text-sm font-semibold text-white">Shop Products</a>
+                    </div>
+                </div>
+                <aside class="h-fit rounded-2xl bg-stone-50 p-6 ring-1 ring-stone-100">
+                    <h2 class="font-semibold text-stone-900">Order Summary</h2>
+                        <div class="mt-5 space-y-3 text-sm">
+                        <div class="flex justify-between"><span class="text-stone-500">Subtotal</span><span data-cart-subtotal>BDT 5,470</span></div>
+                        <div class="flex justify-between"><span class="text-stone-500">Delivery</span><span data-cart-delivery>BDT 150</span></div>
+                        <div class="border-t border-stone-200 pt-3 flex justify-between text-base font-bold"><span>Total</span><span data-cart-total>BDT 5,470</span></div>
+                    </div>
+                    <form id="checkout-form" class="mt-6 space-y-4">
+                        <div>
+                            <label for="customer-phone" class="text-sm font-semibold text-stone-700">Phone number</label>
+                            <input id="customer-phone" type="tel" required class="mt-2 h-11 w-full rounded-full border border-stone-300 bg-white px-4 text-sm text-stone-900 focus:ring-2 focus:ring-amber-500" placeholder="+880 1XXXXXXXXX">
+                        </div>
+                        <div>
+                            <label for="customer-address" class="text-sm font-semibold text-stone-700">Delivery address</label>
+                            <textarea id="customer-address" required rows="4" class="mt-2 w-full rounded-2xl border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 focus:ring-2 focus:ring-amber-500" placeholder="House, road, area, city"></textarea>
+                        </div>
+                        <p id="checkout-login-note" class="hidden rounded-lg bg-amber-50 px-4 py-3 text-sm text-stone-700">
+                            Please login with the demo account before completing your order.
+                        </p>
+                        <button type="submit" data-checkout-button class="block w-full rounded-full bg-stone-900 px-5 py-3 text-center text-sm font-semibold text-white">Complete Order</button>
+                    </form>
+                    <a href="shop.html" class="mt-3 block text-center text-sm font-semibold text-stone-600 hover:text-stone-900">Continue shopping</a>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-stone-200 bg-stone-950 py-8 text-center text-xs text-stone-500"><p>© 2026 Ambori. All rights reserved.</p></footer>
+        <script src="js/app.js"></script>
+</body>
+
+</html>
